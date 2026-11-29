@@ -91,7 +91,7 @@ func SearchForResource(searchMgr *search.SearchManager, aiMgr *ai.AIManager, sea
 				handler.FailureRender(ctx, w, r, err)
 				return
 			}
-			res, err := aiMgr.ConvertTextToSQL(searchQuery)
+			res, err := aiMgr.ConvertTextToSQL(ctx, searchQuery)
 			if err != nil {
 				handler.FailureRender(ctx, w, r, err)
 				return
@@ -104,7 +104,7 @@ func SearchForResource(searchMgr *search.SearchManager, aiMgr *ai.AIManager, sea
 		res, err := searchStorage.Search(ctx, searchQuery, searchPattern, &storage.Pagination{Page: searchPage, PageSize: searchPageSize})
 		if err != nil {
 			if searchPattern == storage.NLPatternType {
-				fixedQuery, fixErr := aiMgr.FixSQL(query, searchQuery, err.Error())
+				fixedQuery, fixErr := aiMgr.FixSQL(ctx, query, searchQuery, err.Error())
 				if fixErr != nil {
 					handler.FailureRender(ctx, w, r, err)
 					return

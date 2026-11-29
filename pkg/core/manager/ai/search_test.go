@@ -67,7 +67,7 @@ func TestConvertTextToSQL(t *testing.T) {
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			mgr := &AIManager{client: &fakeAIProvider{response: tc.response}}
-			sql, err := mgr.ConvertTextToSQL("some query")
+			sql, err := mgr.ConvertTextToSQL(context.Background(), "some query")
 			if tc.expectedErr != nil {
 				require.ErrorIs(t, err, tc.expectedErr)
 				return

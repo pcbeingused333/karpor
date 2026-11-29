@@ -20,10 +20,10 @@ import (
 )
 
 // ConvertTextToSQL converts natural language text to an SQL query
-func (a *AIManager) ConvertTextToSQL(query string) (string, error) {
+func (a *AIManager) ConvertTextToSQL(ctx context.Context, query string) (string, error) {
 	servicePrompt := ServicePromptMap[Text2sqlType]
 	prompt := fmt.Sprintf(servicePrompt, query)
-	res, err := a.client.Generate(context.Background(), prompt)
+	res, err := a.client.Generate(ctx, prompt)
 	if err != nil {
 		return "", err
 	}
@@ -35,10 +35,10 @@ func (a *AIManager) ConvertTextToSQL(query string) (string, error) {
 }
 
 // FixSQL fix the error SQL
-func (a *AIManager) FixSQL(sql string, query string, sqlErr string) (string, error) {
+func (a *AIManager) FixSQL(ctx context.Context, sql string, query string, sqlErr string) (string, error) {
 	servicePrompt := ServicePromptMap[SQLFixType]
 	prompt := fmt.Sprintf(servicePrompt, query, sql, sqlErr)
-	res, err := a.client.Generate(context.Background(), prompt)
+	res, err := a.client.Generate(ctx, prompt)
 	if err != nil {
 		return "", err
 	}
